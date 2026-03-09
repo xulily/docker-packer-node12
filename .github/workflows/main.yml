@@ -1,0 +1,24 @@
+name: 拯救前端编译环境(打包Node12镜像)
+on:
+  workflow_dispatch:
+jobs:
+  pack-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🔥 1. 让 GitHub 的美国服务器去拉官方包
+        run: |
+          echo "拉取 node:12.22-buster 镜像..."
+          docker pull node:12.22-buster
+          
+      - name: 📦 2. 将镜像压扁成一个普通的文件
+        run: |
+          echo "正在打包成 node-12-buster.tar ..."
+          docker save -o node-12-buster.tar node:12.22-buster
+          ls -lh node-12-buster.tar
+          
+      - name: 🚀 3. 上传给您下载 (提供高速下载链接)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Node-12-Buster-Image-Tarball
+          path: node-12-buster.tar
+          retention-days: 1
